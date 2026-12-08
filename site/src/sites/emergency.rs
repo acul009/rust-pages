@@ -44,7 +44,8 @@ impl Page for Emergency {
                 br(),
                 "Auch an Sonn- und Feiertagen"
             ),
-            BrowserContent::new(a(format!("Tel: {}", PHONE)).href(tel_href()).class("cta"))
+            BrowserContent::new(a(format!("Tel: {}", PHONE)).href(tel_href())),
+            BrowserContent::new(a("Rufen Sie uns an!").href(tel_href()).class("cta"))
         ]
     }
 
@@ -54,7 +55,7 @@ impl Page for Emergency {
                 .display("inline-block")
                 .padding("1rem 1.5rem")
                 .border_radius("1rem")
-                .background_color("rgba(255,255,255,0.08)")
+                .background_color("color-mix(in srgb, currentColor 8%, transparent)")
                 .text_decoration_none(),
         ]
     }

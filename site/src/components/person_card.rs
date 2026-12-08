@@ -90,7 +90,7 @@ impl Component for PersonCard<'_> {
                 .gap("0")
                 .margin("2.5rem 0")
                 .border_radius("1.75rem")
-                .background_color("rgba(255,255,255,0.06)")
+                .background_color("color-mix(in srgb, currentColor 6%, transparent)")
                 .property("overflow", "hidden")
                 .box_shadow("0 1rem 3rem rgba(0,0,0,0.2)"),
             Style::new(".person-figure")

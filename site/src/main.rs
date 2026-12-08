@@ -26,6 +26,9 @@ fn main() {
         .base_url("https://it-rahn.de")
         .language("de")
         .asset(components::site_data::asset_path("assets/favicon.ico"))
+        .asset(components::site_data::asset_path(
+            "assets/googled558883b3478c026.html",
+        ))
         .asset(components::site_data::asset_path("assets/Rahn-IT.vcf"))
         .script(components::site_data::asset_path("scripts/navigation.js"))
         .script(components::site_data::asset_path(
@@ -46,6 +49,7 @@ fn main() {
         .page(Redirect::new("remote", "/downloads"))
         .theme(Dark)
         .styles(remove_default_styles())
+        .styles(layout::color_scheme())
         .styles(animated_details());
 
     builder.build().unwrap();

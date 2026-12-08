@@ -54,7 +54,7 @@ impl Component for NavBar {
                     a("Kontakt").href("/contact")
                 ])
                 .summary(raw_html(
-                    r#"<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16"/></svg>"#
+                    r#"<span class="menu-label">Hauptmenü</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16"/></svg>"#
                 ))
             ]
         ]
@@ -62,6 +62,7 @@ impl Component for NavBar {
 
     fn style(&self, theme: &dyn rust_pages::theme::Theme) -> Vec<rust_pages::style::Style<Self>> {
         vec![
+            Style::new("nav summary > span").position_absolute().width("1px").height("1px").property("clip-path", "inset(50%)").property("overflow", "hidden"),
             Style::new("nav,nav details > *:not(summary)")
                 .background(theme.primary_color())
                 .box_shadow("0 .5rem 2rem rgba(0,0,0,0.5)"),

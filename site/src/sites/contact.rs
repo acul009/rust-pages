@@ -79,7 +79,7 @@ impl Page for Contact {
                 .flex()
                 .margin("3rem 0")
                 .border_radius("1.75rem")
-                .background_color("rgba(255,255,255,0.06)")
+                .background_color("color-mix(in srgb, currentColor 6%, transparent)")
                 .property("overflow", "hidden"),
             Style::new(".contact-logo")
                 .width("22rem")

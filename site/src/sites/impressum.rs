@@ -81,9 +81,14 @@ impl Page for Impressum {
             Style::new(".legal-table td")
                 .padding("1rem 0")
                 .property("vertical-align", "top")
-                .property("border-top", "1px solid rgba(255,255,255,0.15)"),
-            Style::new(".legal-table tr:last-child td")
-                .property("border-bottom", "1px solid rgba(255,255,255,0.15)"),
+                .property(
+                    "border-top",
+                    "1px solid color-mix(in srgb, currentColor 15%, transparent)",
+                ),
+            Style::new(".legal-table tr:last-child td").property(
+                "border-bottom",
+                "1px solid color-mix(in srgb, currentColor 15%, transparent)",
+            ),
             Style::new(".legal-table td:first-child")
                 .width("12rem")
                 .font_size("1rem"),

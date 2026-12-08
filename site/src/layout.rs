@@ -29,7 +29,6 @@ impl Layout for MainLayout {
                 .flex_column()
                 .justify_content("center")
                 .min_height("100vh")
-                .min_width("100vw")
                 .font_size("1.1rem"),
             Style::new("main")
                 .width_full()
@@ -42,4 +41,22 @@ impl Layout for MainLayout {
                 .margin("0 auto"),
         ]
     }
+}
+
+pub fn color_scheme() -> Vec<Style<()>> {
+    vec![
+        Style::new(":root").property("color-scheme", "dark"),
+        Style::media_query(
+            "(prefers-color-scheme: light)",
+            [
+                Style::new(":root")
+                    .property("color-scheme", "light")
+                    .property("--bc", "white")
+                    .property("--tc", "#20252b")
+                    .property("--pc", "#f0f2f4"),
+                Style::new("a.link").color("#006466"),
+                Style::new("a.link:hover").color("#00474a"),
+            ],
+        ),
+    ]
 }

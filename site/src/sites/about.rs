@@ -59,6 +59,7 @@ impl Page for About {
                 p!("Doch \"Cloud\" bedeutet nicht automatisch sicher und zuverlässig. Cloud-Dienste sind ein beliebtes Angriffsziel für Cyberkriminelle und Ihre Daten sind dort oftmals nicht verschlüsselt. Sowohl der Betreiber, als auch erfolgreiche Angreifer können also Zugriff auf Ihre Daten bekommen."),
                 p!("Ein Beispiel hierfür ist der Diebstahl eines kryptographischen Signing-Schlüssels von Microsoft. Bei dem genannten Vorfall erlangte eine Hackergruppe einen mutmaßlich weitreichenden Zugriff auf die Daten von Microsofts Cloud-Kunden."),
                 p![a("Heise: Gestohlener Cloud-Master-Key: Microsoft schweigt – so fragen Sie selbst").href("https://www.heise.de/news/Gestohlener-Cloud-Master-Key-Microsoft-schweigt-so-fragen-Sie-selber-9229395.html")],
+                p![a("Heise: Microsofts gestohlener Schlüssel mächtiger als vermutet").href("https://www.heise.de/news/Neue-Erkenntnisse-Microsofts-Cloud-Luecken-viel-groesser-als-angenommen-9224640.html")],
                 h3!("Sollten wir also auf Cloud verzichten?"),
                 p!("So schwarz-weiß ist es natürlich nicht. Einige Cloud-Dienste bieten tolle Vorteile."),
                 p!("Selbst wir, als scheinbar große Kritiker, greifen auf Cloud-Dienste zurück und betreiben sogar eigene Cloud-basierte Angebote."),

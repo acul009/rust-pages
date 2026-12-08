@@ -41,7 +41,7 @@ impl Page for Downloads {
                     br(),
                     "Dadurch können wir uns auch ohne Ihr Zutun um Ihre Geräte kümmern."
                 ),
-                "https://get.teamviewer.com/57y9u6n"
+                "https://get.teamviewer.com/q3zt6wn"
             ),
             download_item(
                 "Rahn-IT Toolbox",

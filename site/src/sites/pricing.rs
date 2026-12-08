@@ -37,7 +37,7 @@ impl Page for Pricing {
             div![
                 div![
                     div![strong("Anfahrt pro KM")],
-                    div!["0,71 €"].class("amount")
+                    div!["0,71 € inkl. MwSt."].class("amount")
                 ]
                 .class("price-row"),
                 div![
@@ -54,7 +54,7 @@ impl Page for Pricing {
                             " werden mindestens 0,5 Stunden berechnet."
                         )
                     ],
-                    div!["107,10 €"].class("amount")
+                    div!["107,10 € inkl. MwSt."].class("amount")
                 ]
                 .class("price-row")
             ]
@@ -74,9 +74,23 @@ impl Page for Pricing {
                 .property("grid-template-columns", "1fr auto")
                 .gap("1rem 2rem")
                 .padding("1.25rem 0")
-                .property("border-top", "1px solid rgba(255,255,255,0.15)"),
-            Style::new(".price-row:last-child")
-                .property("border-bottom", "1px solid rgba(255,255,255,0.15)"),
+                .property(
+                    "border-top",
+                    "1px solid color-mix(in srgb, currentColor 15%, transparent)",
+                ),
+            Style::new(".price-row:last-child").property(
+                "border-bottom",
+                "1px solid color-mix(in srgb, currentColor 15%, transparent)",
+            ),
+            Style::media_query(
+                "(max-width: 32rem)",
+                [
+                    Style::new(".price-row")
+                        .property("grid-template-columns", "1fr")
+                        .gap(".5rem"),
+                    Style::new(".price-row .amount").text_align_left(),
+                ],
+            ),
             Style::new(".amount")
                 .font_size("1.35rem")
                 .text_align_right(),

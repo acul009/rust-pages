@@ -8,7 +8,9 @@ use std::{
 use anyhow::Context;
 use clap::Parser;
 
+mod robots;
 mod server;
+pub use robots::{RobotsGroup, RobotsTxt};
 
 use crate::{
     builder::server::Server,
@@ -22,6 +24,7 @@ use crate::{
 pub struct SiteBuilder<Title, Theme> {
     default_title: Title,
     base_url: Option<String>,
+    robots_txt: Option<RobotsTxt>,
     language: Option<String>,
     output_dir: PathBuf,
     pages: Vec<Box<dyn PageLoaderWrapper>>,
@@ -37,6 +40,7 @@ impl SiteBuilder<(), ()> {
         SiteBuilder {
             default_title: (),
             base_url: None,
+            robots_txt: Some(RobotsTxt::default()),
             language: None,
             output_dir: PathBuf::from("./build"),
             pages: Vec::new(),
@@ -53,6 +57,7 @@ impl<Title, Theme> SiteBuilder<Title, Theme> {
     pub fn title(self, title: impl Display) -> SiteBuilder<String, Theme> {
         SiteBuilder {
             default_title: title.to_string(),
+            robots_txt: self.robots_txt,
             base_url: self.base_url,
             language: self.language,
             output_dir: self.output_dir,
@@ -72,6 +77,13 @@ impl<Title, Theme> SiteBuilder<Title, Theme> {
 
     pub fn language(mut self, language: impl Into<String>) -> Self {
         self.language = Some(language.into());
+        self
+    }
+
+    /// Configure generated robots.txt, or pass `None` to disable generation.
+    /// An explicitly registered robots.txt asset takes precedence.
+    pub fn robots_txt(mut self, robots: impl Into<Option<RobotsTxt>>) -> Self {
+        self.robots_txt = robots.into();
         self
     }
 
@@ -108,6 +120,7 @@ impl<Title, Theme> SiteBuilder<Title, Theme> {
     pub fn theme<T>(self, theme: T) -> SiteBuilder<Title, T> {
         SiteBuilder {
             default_title: self.default_title,
+            robots_txt: self.robots_txt,
             base_url: self.base_url,
             language: self.language,
             output_dir: self.output_dir,
@@ -141,6 +154,13 @@ impl<Theme: crate::theme::Theme> SiteBuilder<String, Theme> {
         std::fs::create_dir_all(self.output_dir.as_path()).context("Error creating output dir")?;
 
         self.copy_assets().context("error copying assets")?;
+        if let Some(robots) = &self.robots_txt {
+            let path = self.output_dir.join("robots.txt");
+            if !path.try_exists()? {
+                fs::write(path, robots.render(self.base_url.as_deref())?)
+                    .context("error writing robots.txt")?;
+            }
+        }
         let script_urls = self.copy_scripts().context("error copying scripts")?;
         let _picture_context = picture::BuildContext::new(self.output_dir.as_path());
 

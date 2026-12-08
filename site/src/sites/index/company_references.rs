@@ -86,7 +86,8 @@ impl<'a> Component for CompanyReferences<'a> {
                 .padding("1rem 0 2rem 0"),
             Style::new(".company-grid > a")
                 .display("flex")
-                .height("8.75rem")
+                .max_width("100%")
+                .min_width("0")
                 .color_inherit()
                 .text_decoration_none(),
             Style::new(".company-card")
@@ -98,29 +99,34 @@ impl<'a> Component for CompanyReferences<'a> {
                 .gap(".75rem")
                 .padding(".5rem .7rem")
                 .border_radius("1rem")
-                .height_full()
+                .max_width("100%")
                 .property("width", "max-content"),
             Style::new(".company-card:hover").background_color(theme.interactive_hover_color()),
             Style::new(".company-card > div")
                 .border_box()
                 .height("6rem")
-                .min_width("100%")
+                .width_full()
                 .border_radius(".75rem")
                 .flex()
                 .align_items_center()
                 .justify_content("center"),
-            Style::new(".company-logo").border_box().height("4rem"),
+            Style::new(".company-logo")
+                .border_box()
+                .height("4rem")
+                .max_width("100%")
+                .min_width("0"),
             Style::new(".company-logo img")
                 .height("4rem")
                 .width("auto")
+                .max_width("100%")
                 .property("object-fit", "contain"),
             Style::new(".company-name")
-                .height("1.5rem")
+                .max_width("100%")
                 .text_align_center()
                 .line_height("1.5rem")
-                .property("white-space", "nowrap"),
+                .property("overflow-wrap", "anywhere"),
             Style::new(".bg-white").background_color("white"),
-            Style::new(".bg-dark").background_color("rgba(255,255,255,0.08)"),
+            Style::new(".bg-dark").background_color("#323941"),
             Style::new(".p-8").padding("2rem"),
             Style::new(".p-10").padding("2.5rem"),
             Style::new(".px-8").padding("1rem 2rem"),
