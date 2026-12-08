@@ -6,7 +6,7 @@ use std::{
     borrow::Cow,
     collections::{BTreeMap, hash_map::DefaultHasher},
     fmt::{Display, Write},
-    fs::{self, File},
+    fs,
     hash::{Hash, Hasher},
     io::Cursor,
     marker::PhantomData,
@@ -317,13 +317,29 @@ fn ensure_picture_version(
     output_dir: &Path,
 ) -> Result<(), anyhow::Error> {
     let cached = cache_path(cache_folder, source_image.path.as_path(), version);
-    if !cached.exists() {
+    let cache_hit = match cached.metadata() {
+        Ok(metadata) => metadata.is_file() && metadata.len() > 0,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => false,
+        Err(error) => {
+            return Err(error).with_context(|| format!("Failed to inspect {}", cached.display()));
+        }
+    };
+    if !cache_hit {
         let resized = resize_to_width(
             &source_image.image,
             version.resolution.0,
             version.resolution.1,
         );
-        write_variant(&resized, version.format, &cached)?;
+        let mut temp = tempfile::NamedTempFile::new_in(cache_folder).with_context(|| {
+            format!(
+                "Failed to create a temporary file in {}",
+                cache_folder.display()
+            )
+        })?;
+        write_variant(&resized, version.format, temp.as_file_mut())
+            .with_context(|| format!("Failed to encode {}", cached.display()))?;
+        temp.persist(&cached)
+            .with_context(|| format!("Failed to publish {}", cached.display()))?;
     }
 
     let destination = output_path(output_dir, version);
@@ -406,16 +422,12 @@ fn resize_to_width(original: &DynamicImage, width: u32, height: u32) -> DynamicI
 fn write_variant(
     image: &DynamicImage,
     format: ImageFormat,
-    destination: &Path,
-) -> Result<(), anyhow::Error> {
-    let mut file = File::create(destination)
-        .with_context(|| format!("Failed to create {}", destination.display()))?;
-
+    file: &mut fs::File,
+) -> image::ImageResult<()> {
     match format {
-        ImageFormat::Jpeg => flatten_for_jpeg(image).write_to(&mut file, format.target_format()),
-        _ => image.write_to(&mut file, format.target_format()),
+        ImageFormat::Jpeg => flatten_for_jpeg(image).write_to(file, format.target_format()),
+        _ => image.write_to(file, format.target_format()),
     }
-    .with_context(|| format!("Failed to encode {}", destination.display()))
 }
 
 fn flatten_for_jpeg(image: &DynamicImage) -> DynamicImage {
