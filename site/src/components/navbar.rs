@@ -81,7 +81,7 @@ impl Component for NavBar {
                 .flex_grow("1")
                 .flex_basis("0")
                 .padding(".5rem 1rem"),
-            Style::new("nav > div a")
+            Style::new("nav > div:first-child > a")
                 .padding(".2rem 1rem 0 1rem")
                 .height("fit-content")
                 .width("fit-content")
@@ -98,7 +98,9 @@ impl Component for NavBar {
                 .padding("0")
                 .margin("0")
                 .list_style_none(),
-            Style::new("nav > ul a, nav summary")
+            Style::new("nav li > a, nav summary")
+                .flex()
+                .align_items_center()
                 .cursor_pointer()
                 .padding(".5rem 1rem")
                 .border_radius(".25rem")
@@ -131,11 +133,16 @@ impl Component for NavBar {
                     Style::new("nav > div:first-child")
                         .flex_grow("1")
                         .flex_basis("auto")
+                        .min_width("0")
                         .padding(".5rem"),
-                    Style::new("nav > div:first-child a").padding(".2rem .25rem 0 .25rem"),
-                    Style::new("nav > div:first-child svg").height("2.75rem"),
+                    Style::new("nav > div:first-child a")
+                        .border_box()
+                        .max_width("100%")
+                        .padding(".2rem .25rem 0 .25rem"),
+                    Style::new("nav > div:first-child svg").height("2.75rem").max_width("100%"),
                     Style::new("nav > div:last-child")
                         .flex_grow("0")
+                        .property("flex-shrink", "0")
                         .flex_basis("auto")
                         .position_relative(),
                     Style::new("nav > div:last-child > details")

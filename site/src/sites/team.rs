@@ -38,13 +38,13 @@ impl Page for Team {
                 "Windows-Administrator, IT-Fachmann seit 1983",
                 div![
                     p!(
-                        "Mein erster Computer war der Sinclair ZX81, ein 8-Bit Computer, den ich damals noch per Hand lötete."
+                        "Mein erster Computer war der Sinclair ZX81, ein 8-Bit-Computer, den ich damals noch per Hand lötete."
                     ),
                     p!(
-                        "Während meiner Laufbahn bekam ich den Einzug des Computers in alle Lebensbereiche hautnah mit. Vom Commodore 64 über PCs mit OS/2 bis hin zum Einzug von Windows. Nachdem immer mehr Freunde und Bekannte mit ihren Anliegen zu mir kamen, beschloss ich schließlich mein Hobby zum Beruf zu machen."
+                        "Während meiner Laufbahn bekam ich den Einzug des Computers in alle Lebensbereiche hautnah mit. Vom Commodore 64 über PCs mit OS/2 bis hin zum Einzug von Windows. Nachdem immer mehr Freunde und Bekannte mit ihren Anliegen zu mir kamen, beschloss ich schließlich, mein Hobby zum Beruf zu machen."
                     ),
                     p!(
-                        "Bis in in die 2000er Jahre arbeitete ich bei Gemeinden, Systemhäusern und war Mitglied einiger Interessengemeinschaften."
+                        "Bis in die 2000er-Jahre arbeitete ich bei Gemeinden und Systemhäusern und war Mitglied einiger Interessengemeinschaften."
                     ),
                     p!(
                         "2004 machte ich mich schließlich selbstständig und eröffnete Rahn IT-Systemtechnik."
@@ -57,12 +57,12 @@ impl Page for Team {
                 "Linux-Administrator, Webentwickler",
                 div![
                     p!("Mit Heinz als Vater bin ich von klein auf mit Computern groß geworden."),
-                    p!("Als ich 7 Jahre alt war bekam ich meinen ersten eigenen Computer."),
+                    p!("Als ich sieben Jahre alt war, bekam ich meinen ersten eigenen Computer."),
                     p!(
                         "In meiner Jugend kam mein Interesse für Programmierung und die Funktionsweise moderner Computer auf. Ich beschäftigte mich mit logischen Schaltkreisen und simpler Rechnerarchitektur."
                     ),
                     p!(
-                        "Während meiner Ausbildung entdeckte ich Linux und die Open-Source Welt. Inzwischen bin ich langjähriger Linux-Nutzer und kümmere mich im Betrieb um die Linux-Infrastruktur."
+                        "Während meiner Ausbildung entdeckte ich Linux und die Open-Source-Welt. Inzwischen bin ich langjähriger Linux-Nutzer und kümmere mich im Betrieb um die Linux-Infrastruktur."
                     )
                 ]
             )

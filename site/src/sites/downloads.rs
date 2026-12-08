@@ -46,20 +46,20 @@ impl Page for Downloads {
             download_item(
                 "Rahn-IT Toolbox",
                 p!(
-                    "Unsere Open-Source toolbox mit diversen Werkzeugen für unseren IT-Alltag",
+                    "Unsere Open-Source-Toolbox mit diversen Werkzeugen für unseren IT-Alltag",
                     br(),
                     "Darunter auch:",
                     ul![
                         "Schnellinstallation für ausgewählte Programme",
                         "Pfadlängenprüfer für überlange Windows-Pfade",
-                        "Decoder für einige Encodierungen"
+                        "Decoder für einige Kodierungen"
                     ],
                     "Den Quellcode finden Sie unter: ",
                     a("https://github.com/Rahn-IT/toolbox")
                         .href("https://github.com/Rahn-IT/toolbox")
                         .class("link"),
                 ),
-                "https://github.com/Rahn-IT/toolbox/releases/latest/download/toolbox.exe"
+                "https://github.com/Rahn-IT/toolbox/releases/download/v0.7.2/toolbox-v0.7.2-windows-x86_64.exe"
             ),
         ]
     }

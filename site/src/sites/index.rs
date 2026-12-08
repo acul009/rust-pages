@@ -26,7 +26,7 @@ impl Page for Index {
         let founded = NaiveDate::from_ymd_opt(2004, 4, 1).unwrap();
         let age = Utc::now().date_naive().years_since(founded).unwrap();
 
-        Ok(Data {
+        let mut data = Data {
             age,
             company_references: vec![
                 Company::new(
@@ -75,7 +75,7 @@ impl Page for Index {
                     "Rechtsanwälte Heiß",
                     "https://www.rechtsanwaelte-heiss.de/",
                     Background::White,
-                    "",
+                    "logo-inset",
                     picture::Handle::create(&asset_path("images/refs/heiss.png"))?,
                 ),
                 Company::new(
@@ -89,7 +89,7 @@ impl Page for Index {
                     "Mauerberger",
                     "https://www.mauerberger-tore.de/",
                     Background::White,
-                    "px-8",
+                    "logo-inset",
                     picture::Handle::create(&asset_path("images/refs/mauerberger.png"))?,
                 ),
                 Company::new(
@@ -120,8 +120,18 @@ impl Page for Index {
                     "p-8",
                     picture::Handle::create(&asset_path("images/refs/boeck.png"))?,
                 ),
+                Company::new(
+                    "Leserer Schallschutz",
+                    "https://www.leserer.eu/de",
+                    Background::White,
+                    "px-8",
+                    picture::Handle::create(&asset_path("images/refs/leserer.png"))?,
+                ),
             ],
-        })
+        };
+        data.company_references
+            .sort_by_cached_key(Company::sort_key);
+        Ok(data)
     }
 
     fn settings(_: &Self::Data, settings: &mut rust_pages::page::PageSettings) {
@@ -143,7 +153,7 @@ impl Page for Index {
             p!(
                 "Unser Kundenstamm ist so vielseitig wie unsere Leistungen.",
                 br(),
-                "In welcher Branche Sie auch tätig sind, zögern Sie nicht uns zu kontaktieren."
+                "In welcher Branche Sie auch tätig sind: Sprechen Sie uns gerne an."
             ),
             h2!("Unser Einsatzgebiet"),
             p!("Per Fernwartung sind wir gerne deutschlandweit für Sie da."),

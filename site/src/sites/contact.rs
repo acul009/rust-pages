@@ -57,7 +57,7 @@ impl Page for Contact {
                         br(),
                         "Fr: 09:00 - 12:00",
                         br(),
-                        Container::new("b").child("24 Stunden Notdienst")
+                        Container::new("b").child("24-Stunden-Notdienst")
                     ],
                     div![BrowserContent::new(
                         LinkButton::new()

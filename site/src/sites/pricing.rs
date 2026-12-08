@@ -36,7 +36,7 @@ impl Page for Pricing {
             h1!("Unsere Preise sind kein Geheimnis."),
             div![
                 div![
-                    div![strong("Anfahrt pro KM")],
+                    div![strong("Anfahrt pro km")],
                     div!["0,71 € inkl. MwSt."].class("amount")
                 ]
                 .class("price-row"),

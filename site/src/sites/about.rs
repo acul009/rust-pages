@@ -35,35 +35,34 @@ impl Page for About {
         div![
             h1!("Unsere Prinzipien"),
             ServiceCard::<Self>::new("Pragmatische Arbeitsweise", &data.gears).body(div![
-                p!("In der IT führen oftmals viele Wege zum Ziel. Selten gibt es \"Die eine Lösung\"."),
-                p!("Unsere Ansätze und Lösungen richten sich nach den Bedürfnissen unserer Kunden. Dabei bemühen wir uns um eine gesunde Balance aus erprobten Techniken und modernen Standards. Von uns hören sie kein \"Das haben wir schon immer so gemacht\" und neue Lösungen werden von uns nur dann angeboten, wenn sie es wirklich wert sind."),
-                p!("Sollte keine unserer etablierten Lösungen passen, finden wir eine Neue."),
+                p!("In der IT führen oftmals viele Wege zum Ziel. Selten gibt es \"die eine Lösung\"."),
+                p!("Unsere Ansätze und Lösungen richten sich nach den Bedürfnissen unserer Kunden. Dabei bemühen wir uns um eine gesunde Balance aus erprobten Techniken und modernen Standards. Von uns hören Sie kein \"Das haben wir schon immer so gemacht\" und neue Lösungen werden von uns nur dann angeboten, wenn sie es wirklich wert sind."),
+                p!("Sollte keine unserer etablierten Lösungen passen, finden wir eine neue."),
                 p!("Denn IT soll funktionieren und Spaß machen.")
             ]),
             ServiceCard::<Self>::new("Ehrlichkeit und Transparenz", &data.transparency).body(div![
                 p!("Eine erfolgreiche Zusammenarbeit braucht Vertrauen."),
                 p!("Aus diesem Grund setzen wir bei unserer Arbeit auf Ehrlichkeit und Offenheit."),
-                p!("Die selbe Ehrlichkeit erwarten wir auch von unseren Kunden."),
+                p!("Dieselbe Ehrlichkeit erwarten wir auch von unseren Kunden."),
                 p!("Wir kennen nicht nur die Vorteile, sondern auch die Nachteile unserer Lösungen."),
-                p!("Auch unsere Kunden haben ein Recht zu wissen, wo die Schwachstellen Ihrer IT liegen,"),
-                p!("denn nur so ist eine informierte Entscheidung möglich."),
+                p!("Auch unsere Kunden haben ein Recht, zu wissen, wo die Schwachstellen ihrer IT liegen, denn nur so ist eine informierte Entscheidung möglich."),
                 p!("Der Erfolg unserer Kunden ist auch unser Erfolg."),
                 p!("Wenn es um die Sicherheit und den Fortbestand Ihres Unternehmens geht, nehmen wir kein Blatt vor den Mund.")
             ]),
             ServiceCard::<Self>::new("Verantwortungsvoller Cloud-Umgang", &data.cloud).body(div![
                 p!("Große Firmen wie Microsoft oder Google werben gerne mit Sätzen wie \"Die Cloud ist die Zukunft\" oder \"Ihre Daten sind in der Cloud sicher, geschützt und immer zugänglich\". Aber was ist denn eigentlich \"die Cloud\"?"),
-                p!("\"Die Cloud\" ist nichts anderes, als eine Gruppe an Computern, welche nicht Ihnen gehören."),
+                p!("\"Die Cloud\" ist nichts anderes als eine Gruppe an Computern, welche nicht Ihnen gehören."),
                 p!("Meist stehen die entsprechenden Geräte in einem Rechenzentrum."),
                 p!("Für Sie bringt das den Vorteil, dass Sie sich um nichts kümmern müssen. Die technischen Details werden Ihnen abgenommen und versteckt. Dank gutem Marketing wird der Begriff \"Cloud\" gerne mit Sicherheit verbunden."),
                 h3!("Sicherheitsrisiken"),
-                p!("Doch \"Cloud\" bedeutet nicht automatisch sicher und zuverlässig. Cloud-Dienste sind ein beliebtes Angriffsziel für Cyberkriminelle und Ihre Daten sind dort oftmals nicht verschlüsselt. Sowohl der Betreiber, als auch erfolgreiche Angreifer können also Zugriff auf Ihre Daten bekommen."),
+                p!("Doch \"Cloud\" bedeutet nicht automatisch sicher und zuverlässig. Cloud-Dienste sind ein beliebtes Angriffsziel für Cyberkriminelle und Ihre Daten sind dort oftmals nicht verschlüsselt. Sowohl der Betreiber als auch erfolgreiche Angreifer können also Zugriff auf Ihre Daten bekommen."),
                 p!("Ein Beispiel hierfür ist der Diebstahl eines kryptographischen Signing-Schlüssels von Microsoft. Bei dem genannten Vorfall erlangte eine Hackergruppe einen mutmaßlich weitreichenden Zugriff auf die Daten von Microsofts Cloud-Kunden."),
                 p![a("Heise: Gestohlener Cloud-Master-Key: Microsoft schweigt – so fragen Sie selbst").href("https://www.heise.de/news/Gestohlener-Cloud-Master-Key-Microsoft-schweigt-so-fragen-Sie-selber-9229395.html")],
                 p![a("Heise: Microsofts gestohlener Schlüssel mächtiger als vermutet").href("https://www.heise.de/news/Neue-Erkenntnisse-Microsofts-Cloud-Luecken-viel-groesser-als-angenommen-9224640.html")],
                 h3!("Sollten wir also auf Cloud verzichten?"),
                 p!("So schwarz-weiß ist es natürlich nicht. Einige Cloud-Dienste bieten tolle Vorteile."),
-                p!("Selbst wir, als scheinbar große Kritiker, greifen auf Cloud-Dienste zurück und betreiben sogar eigene Cloud-basierte Angebote."),
-                p!("Es ist wichtig die Vor- und Nachteile in jedem Fall sorgfältig abzuwägen anstatt blindlings auf das Eine oder das Andere zu setzen.")
+                p!("Selbst wir, als scheinbar große Kritiker, greifen auf Cloud-Dienste zurück und betreiben sogar eigene cloudbasierte Angebote."),
+                p!("Es ist wichtig, die Vor- und Nachteile in jedem Fall sorgfältig abzuwägen, anstatt blindlings auf das eine oder das andere zu setzen.")
             ])
         ]
     }

@@ -35,6 +35,15 @@ impl Company {
         }
     }
 
+    pub(super) fn sort_key(&self) -> String {
+        self.name
+            .to_lowercase()
+            .replace('ä', "a")
+            .replace('ö', "o")
+            .replace('ü', "u")
+            .replace('ß', "ss")
+    }
+
     fn background_class(&self) -> &'static str {
         match self.background {
             Background::White => "bg-white",
@@ -130,6 +139,8 @@ impl<'a> Component for CompanyReferences<'a> {
             Style::new(".p-8").padding("2rem"),
             Style::new(".p-10").padding("2.5rem"),
             Style::new(".px-8").padding("1rem 2rem"),
+            Style::new(".logo-inset").padding("1.75rem 2rem"),
+            Style::new(".logo-inset picture, .logo-inset img").height_full(),
         ]
     }
 }

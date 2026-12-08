@@ -40,7 +40,7 @@ impl Page for Redirect {
         div![
             h1!("Diese Seite ist umgezogen."),
             p!(
-                a("Falls Sie nicht automatisch umgeleitet werden, klicken sie hier!")
+                a("Falls Sie nicht automatisch umgeleitet werden, klicken Sie hier!")
                     .href(&data.to)
                     .class("link")
             )

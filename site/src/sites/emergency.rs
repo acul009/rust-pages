@@ -19,7 +19,7 @@ impl Page for Emergency {
     }
 
     fn settings(_: &Self::Data, settings: &mut rust_pages::page::PageSettings) {
-        settings.title("24 Stunden Notdienst").description(
+        settings.title("24-Stunden-Notdienst").description(
             "Im Notfall sind wir nur einen Anruf entfernt. 24 Stunden am Tag, 365 Tage im Jahr.",
         );
     }
@@ -28,7 +28,7 @@ impl Page for Emergency {
         div![
             h1!("Im Notfall immer für Sie da"),
             p!(
-                "Steht Ihr Betrieb still weil Ihre IT streikt?",
+                "Steht Ihr Betrieb still, weil Ihre IT streikt?",
                 br(),
                 "Wir bieten schnelle und professionelle Hilfe bei dringenden Problemen."
             ),
@@ -40,7 +40,7 @@ impl Page for Emergency {
                 br(),
                 "Fr: 09:00 - 12:00",
                 br(),
-                "24 Stunden Notdienst",
+                "24-Stunden-Notdienst",
                 br(),
                 "Auch an Sonn- und Feiertagen"
             ),
