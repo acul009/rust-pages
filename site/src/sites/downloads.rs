@@ -32,7 +32,8 @@ impl Page for Downloads {
                 p!(
                     "Diese Software erlaubt es uns, Ihnen zu helfen, sobald Sie die Software starten."
                 ),
-                "https://get.teamviewer.com/57y9u6n"
+                "get.teamviewer.com",
+                "/57y9u6n"
             ),
             download_item(
                 "Dauerhafte Fernwartung",
@@ -41,7 +42,8 @@ impl Page for Downloads {
                     br(),
                     "Dadurch können wir uns auch ohne Ihr Zutun um Ihre Geräte kümmern."
                 ),
-                "https://get.teamviewer.com/q3zt6wn"
+                "get.teamviewer.com",
+                "/q3zt6wn"
             ),
             download_item(
                 "Rahn-IT Toolbox",
@@ -59,7 +61,8 @@ impl Page for Downloads {
                         .href("https://github.com/Rahn-IT/toolbox")
                         .class("link"),
                 ),
-                "https://github.com/Rahn-IT/toolbox/releases/download/v0.7.2/toolbox-v0.7.2-windows-x86_64.exe"
+                "github.com",
+                "/Rahn-IT/toolbox/releases/download/v0.7.2/toolbox-v0.7.2-windows-x86_64.exe"
             ),
         ]
     }
@@ -72,11 +75,17 @@ impl Page for Downloads {
 fn download_item<'a, E: 'a>(
     title: &'a str,
     description: impl ToElement<'a, E>,
-    link: &'a str,
+    host: &'a str,
+    path: &'a str,
 ) -> impl ToElement<'a, E> {
     div![
         h2!(title),
         description,
-        div![LinkButton::new().label("Download").href(link)].class("download-action")
+        div![
+            LinkButton::new()
+                .label(format!("Download von {host}"))
+                .href(format!("https://{host}{path}"))
+        ]
+        .class("download-action")
     ]
 }

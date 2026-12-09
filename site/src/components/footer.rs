@@ -36,7 +36,8 @@ impl Component for Footer {
                     a("Unsere Prinzipien").href("/about-us"),
                     a("Das Team").href("/about-us/people"),
                     a("Kontakt").href("/contact"),
-                    a("Impressum").href("/impressum")
+                    a("Impressum").href("/impressum"),
+                    a("Datenschutz").href("/gdpr")
                 ]
                 .class("footer-group")
             ]

@@ -1,5 +1,6 @@
 [workspace]
 members = ["site"]
+default-members = [".", "site"]
 
 [package]
 name = "rust-pages"

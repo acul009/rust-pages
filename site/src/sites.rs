@@ -2,6 +2,7 @@ pub mod about;
 pub mod contact;
 pub mod downloads;
 pub mod emergency;
+pub mod gdpr;
 pub mod impressum;
 pub mod index;
 pub mod pricing;

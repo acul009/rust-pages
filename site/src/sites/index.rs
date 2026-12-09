@@ -101,7 +101,7 @@ impl Page for Index {
                 ),
                 Company::new(
                     "Zimmermann Transporte",
-                    "https://www.zimmermann-transporte.com/",
+                    "https://zimmermann-spedition.com/",
                     Background::Dark,
                     "p-8",
                     picture::Handle::create(&asset_path("images/refs/zimmermann.png"))?,
