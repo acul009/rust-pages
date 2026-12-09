@@ -5,7 +5,7 @@ COPY . .
 RUN --mount=type=cache,id=it-rahn-pictures,target=/app/.cache/pictures \
     cargo run --release -p site -- build
 
-FROM caddy:2-alpine AS production
+FROM docker.io/library/caddy:2-alpine AS production
 COPY --from=build /app/build /var/www/it-rahn.de
 COPY Caddyfile /etc/caddy/Caddyfile
 RUN caddy validate --config /etc/caddy/Caddyfile
