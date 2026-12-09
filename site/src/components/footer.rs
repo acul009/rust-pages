@@ -34,7 +34,10 @@ impl Component for Footer {
                     a("Preise").href("/pricing"),
                     a("Downloads").href("/downloads"),
                     a("Unsere Prinzipien").href("/about-us"),
-                    a("Das Team").href("/about-us/people"),
+                    a("Das Team").href("/about-us/people")
+                ]
+                .class("footer-group"),
+                div![
                     a("Kontakt").href("/contact"),
                     a("Impressum").href("/impressum"),
                     a("Datenschutz").href("/gdpr")
@@ -92,7 +95,7 @@ impl Component for Footer {
                 [Style::new(".footer-inner")
                     .flex_row()
                     .flex_wrap("nowrap")
-                    .gap("2rem 12rem")
+                    .justify_content("space-between")
                     .font_size("1rem")],
             ),
         ]
