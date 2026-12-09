@@ -1,6 +1,6 @@
 services:
   site:
-    build: https://github.com/acul009/rust-pages.git
+    build: .
     restart: unless-stopped
     ports:
       - "80:80"
