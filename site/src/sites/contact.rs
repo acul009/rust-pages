@@ -90,7 +90,8 @@ impl Page for Contact {
             Style::new(".contact-logo svg").width_full().height("auto"),
             Style::new(".contact-logo-full").display("none"),
             Style::new(".contact-copy")
-                .padding("2rem")
+                .margin("1.25rem 0")
+                .padding(".75rem 2rem")
                 .property("border-inline-start", divider),
             Style::new(".contact-copy address").property("font-style", "normal"),
             Style::new(".contact-copy h2")
@@ -114,7 +115,8 @@ impl Page for Contact {
                         .margin("0 auto")
                         .display("block"),
                     Style::new(".contact-copy")
-                        .padding("1.25rem")
+                        .margin("0 1.25rem")
+                        .padding("1.25rem 0")
                         .property("border-inline-start", "none")
                         .property("border-block-start", divider),
                     Style::new(".contact-actions").text_align_center(),
