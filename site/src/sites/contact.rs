@@ -12,7 +12,7 @@ use crate::{
         link_button::LinkButton,
         site_data::{CITY, MAIL, NAME, PHONE, POSTAL_CODE, STREET, tel_href},
     },
-    logo::LogoFull,
+    logo::{LogoFull, LogoStandalone},
 };
 
 pub struct Contact;
@@ -38,7 +38,8 @@ impl Page for Contact {
         div![
             h1!("Kontakt"),
             div![
-                div![LogoFull].class("contact-logo"),
+                div![LogoStandalone].class("contact-logo contact-logo-standalone"),
+                div![LogoFull].class("contact-logo contact-logo-full"),
                 div![
                     Container::new("address")
                         .child(div![NAME])
@@ -74,6 +75,7 @@ impl Page for Contact {
     }
 
     fn style(_theme: &dyn Theme) -> Vec<Style<Self>> {
+        let divider = "1px solid color-mix(in srgb, currentColor 20%, transparent)";
         vec![
             Style::new(".contact-card")
                 .flex()
@@ -86,7 +88,10 @@ impl Page for Contact {
                 .padding("3rem")
                 .box_sizing("border-box"),
             Style::new(".contact-logo svg").width_full().height("auto"),
-            Style::new(".contact-copy").padding("2rem"),
+            Style::new(".contact-logo-full").display("none"),
+            Style::new(".contact-copy")
+                .padding("2rem")
+                .property("border-inline-start", divider),
             Style::new(".contact-copy address").property("font-style", "normal"),
             Style::new(".contact-copy h2")
                 .padding("1.5rem 0 .25rem 0")
@@ -102,11 +107,16 @@ impl Page for Contact {
                 [
                     Style::new(".contact-card").flex_column(),
                     Style::new(".contact-logo").width_full().padding("2rem"),
+                    Style::new(".contact-logo-standalone").display("none"),
+                    Style::new(".contact-logo-full").display("block"),
                     Style::new(".contact-logo svg")
                         .max_width("16rem")
                         .margin("0 auto")
                         .display("block"),
-                    Style::new(".contact-copy").padding("1.25rem"),
+                    Style::new(".contact-copy")
+                        .padding("1.25rem")
+                        .property("border-inline-start", "none")
+                        .property("border-block-start", divider),
                     Style::new(".contact-actions").text_align_center(),
                 ],
             ),
