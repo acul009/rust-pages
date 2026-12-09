@@ -1,0 +1,12 @@
+services:
+  site:
+    build: https://github.com/acul009/rust-pages.git
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+
+volumes:
+  caddy_data:
