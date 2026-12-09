@@ -4,12 +4,7 @@ WORKDIR /app
 COPY . .
 RUN cargo run --release -p site -- build
 
-FROM nginx:alpine AS production
-RUN rm /etc/nginx/conf.d/*
+FROM caddy:2-alpine AS production
 COPY --from=build /app/build /var/www/it-rahn.de
-COPY ./nginx.conf /etc/nginx/conf.d/it-rahn.de.conf
-RUN apk update \
-    && apk upgrade --no-cache \
-    && nginx -t
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
+COPY Caddyfile /etc/caddy/Caddyfile
+RUN caddy validate --config /etc/caddy/Caddyfile

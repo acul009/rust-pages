@@ -1,0 +1,8 @@
+it-rahn.de {
+	root * /var/www/it-rahn.de
+	file_server
+}
+
+http://www.it-rahn.de, https://www.it-rahn.de {
+	redir https://it-rahn.de{uri} 308
+}
