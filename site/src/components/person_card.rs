@@ -95,6 +95,7 @@ impl Component for PersonCard<'_> {
                 .box_shadow("0 1rem 3rem rgba(0,0,0,0.2)"),
             Style::new(".person-figure")
                 .width("22rem")
+                .property("flex-shrink", "0")
                 .flex_basis("22rem"),
             Style::new(".person-image, .person-image picture, .person-image img")
                 .width_full()
