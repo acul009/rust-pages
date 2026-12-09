@@ -62,7 +62,7 @@ impl Page for Downloads {
                         .class("link"),
                 ),
                 "github.com",
-                "/Rahn-IT/toolbox/releases/download/v0.7.2/toolbox-v0.7.2-windows-x86_64.exe"
+                "/Rahn-IT/toolbox/releases/latest"
             ),
         ]
     }

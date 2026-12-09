@@ -1,5 +1,6 @@
 services:
   site:
+    image: ghcr.io/acul009/rust-pages:latest
     build: .
     restart: unless-stopped
     ports:
